@@ -1,0 +1,15 @@
+>>>>>>>> History of subjectes completed<<<<<<<<<<<<
+ New Subject add karne ka option 
+ Backend 
+ TTS
+ PDF UPLOAD 
+ TIMER
+ 
+
+
+
+
+ api key    AIzaSyBczi82m0JxTxmYVHcQiHrOzaEVVONe8bk
+ project name   projects/343766190857
+ project number 343766190857
+ unlimited api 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

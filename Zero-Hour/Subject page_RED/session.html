@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zero Hour | Neural Session</title>
+    <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@1.0.1/dist/bundle.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #dc2626; --bg: #050101; --panel: #160707; }
+        body { background: var(--bg); color: #fef2f2; margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; height: 100vh; overflow: hidden; }
+        .status-bar { padding: 15px 40px; border-bottom: 1px solid #450a0a; display: flex; justify-content: space-between; align-items: center; }
+        #statusLabel { font-weight: 800; font-size: 0.7rem; color: var(--accent); }
+        .main-wrapper { display: flex; height: 75vh; padding: 20px; gap: 20px; }
+        .video-container { flex: 1.2; border: 2px solid #450a0a; border-radius: 20px; overflow: hidden; background: #000; }
+        #webcam { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); filter: brightness(0.6); }
+        .chat-container { flex: 1; background: var(--panel); border: 2px solid #450a0a; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; }
+        #chatLog { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+        .msg { padding: 12px 16px; border-radius: 12px; font-size: 0.9rem; max-width: 85%; }
+        .ai-msg { background: #450a0a; border-left: 4px solid var(--accent); align-self: flex-start; }
+        .user-msg { background: rgba(255,255,255,0.05); color: #fca5a5; align-self: flex-end; }
+        .controls { height: 10vh; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        .btn { background: var(--panel); color: white; border: 1px solid var(--accent); padding: 12px 35px; border-radius: 10px; cursor: pointer; font-weight: 800; }
+        #startBtn { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div class="status-bar">
+        <div id="statusLabel">● CHECKING_LIBRARY...</div>
+        <div style="font-weight: 800;">SESSION_ID: ZH-VAPI-01</div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="video-container"><video id="webcam" autoplay playsinline></video></div>
+        <div class="chat-container">
+            <div id="chatLog">
+                <div class="msg ai-msg">System Initializing...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="startBtn" class="btn" onclick="connectAI()">CONNECT</button>
+        <button class="btn" onclick="window.location.href='index.html'" style="border-color:#444;">EXIT</button>
+    </div>
+
+    <script src="session.js"></script>
+</body>
+</html>

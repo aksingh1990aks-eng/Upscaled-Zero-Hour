@@ -1,0 +1,102 @@
+:root {
+    --bg-black: #050101;
+    --card-red: #160707;
+    --border-red: #450a0a;
+    --accent-red: #dc2626;
+    --text-white: #fef2f2;
+}
+
+body, html { 
+    height: 100%; margin: 0; 
+    background: var(--bg-black); 
+    color: var(--text-white); 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    overflow: hidden;
+}
+
+.app-layout { display: flex; height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 270px; background: var(--card-red);
+    border-right: 1px solid var(--border-red);
+    transition: margin-left 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    display: flex; flex-direction: column;
+}
+
+.sidebar-header { 
+    padding: 25px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; font-weight: 800; color: #991b1b; letter-spacing: 1.5px;
+    border-bottom: 1px solid var(--border-red); 
+}
+
+.close-btn { background: transparent; border: none; color: #ef4444; font-size: 1.4rem; cursor: pointer; transition: 0.3s; }
+.close-btn:hover { transform: scale(1.2) rotate(90deg); color: white; }
+
+/* Chat Area */
+.main-content { flex: 1; display: flex; flex-direction: column; position: relative; }
+.chat-header { 
+    height: 70px; border-bottom: 1px solid var(--border-red); 
+    display: flex; align-items: center; justify-content: space-between; padding: 0 40px; 
+    background: rgba(5, 1, 1, 0.8); backdrop-filter: blur(15px);
+}
+
+.subject-name { font-weight: 800; font-size: 0.9rem; letter-spacing: 2px; color: var(--accent-red); }
+.exit-btn { background: var(--border-red); color: white; border: none; padding: 8px 18px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+.exit-btn:hover { background: var(--accent-red); }
+
+.chat-area { flex: 1; overflow-y: auto; padding: 40px 0; }
+.chat-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 35px; padding: 0 25px; }
+
+.bot-msg { display: flex; gap: 20px; }
+.avatar { 
+    width: 36px; height: 36px; background: var(--accent-red); border-radius: 10px; 
+    display: flex; align-items: center; justify-content: center; font-size: 12px; 
+    font-weight: 900; color: white; box-shadow: 0 0 15px rgba(220, 38, 38, 0.4);
+}
+.bubble { flex: 1; font-size: 1rem; line-height: 1.7; color: var(--text-white); }
+
+/* Input Bar */
+.input-container { padding: 30px 0 50px 0; background: linear-gradient(transparent, var(--bg-black)); }
+.input-wrapper {
+    max-width: 800px; margin: 0 auto; 
+    background: var(--card-red); border: 1px solid var(--border-red);
+    border-radius: 18px; padding: 10px 15px 10px 25px;
+    display: flex; align-items: center; transition: 0.3s;
+}
+
+.video-session-btn {
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; 
+    margin-right: 15px; transition: 0.3s; filter: grayscale(1);
+}
+.video-session-btn:hover { transform: scale(1.2); filter: grayscale(0); }
+
+#userInput { flex: 1; background: none; border: none; color: white; padding: 10px; outline: none; font-size: 1rem; }
+.send-btn { 
+    background: var(--accent-red); color: white; border: none; width: 42px; height: 42px;
+    border-radius: 12px; cursor: pointer; transition: 0.3s;
+}
+.send-btn:hover { transform: scale(1.1); box-shadow: 0 0 15px var(--accent-red); }
+
+.hidden { display: none; }
+/* Attachment Button Styling */
+.attach-btn {
+    background: none; 
+    border: none; 
+    font-size: 1.4rem; 
+    cursor: pointer; 
+    margin-right: 15px; 
+    transition: all 0.3s ease; 
+    color: #991b1b;
+}
+
+.attach-btn:hover { 
+    transform: scale(1.1); 
+    color: #ef4444; 
+}
+
+/* State class when a file is successfully attached */
+.attach-btn.file-attached {
+    color: #22c55e; /* Bright green to indicate success */
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
